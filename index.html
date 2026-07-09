@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA | Modern Grooming Architecture</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap');
+
+        :root {
+            --bg-color: #FFFFFF;
+            --surface: #F8F9FA;
+            --text-dark: #0A0A0A;
+            --text-gray: #6C757D;
+            --accent: #0047FF; /* Electric Cobalt */
+            --font-main: 'Plus Jakarta Sans', sans-serif;
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        html { scroll-behavior: smooth; }
+        
+        body { 
+            background-color: var(--bg-color); 
+            color: var(--text-dark); 
+            font-family: var(--font-main); 
+            line-height: 1.6; 
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4 { font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        ul { list-style: none; }
+        img { width: 100%; height: auto; display: block; object-fit: cover; }
+
+        .container { max-width: 1400px; margin: 0 auto; padding: 0 4%; }
+        .section-pad { padding: 160px 0; }
+        
+        /* Typography Scale */
+        .text-huge { font-size: clamp(3.5rem, 8vw, 6.5rem); }
+        .text-h2 { font-size: clamp(2.5rem, 5vw, 4rem); }
+        .text-p { font-size: 1.125rem; color: var(--text-gray); }
+
+        /* Buttons */
+        .btn { 
+            display: inline-flex; 
+            align-items: center; 
+            justify-content: center; 
+            padding: 18px 40px; 
+            font-size: 0.95rem; 
+            font-weight: 600; 
+            text-transform: uppercase; 
+            letter-spacing: 1px; 
+            border-radius: 100px; /* Pill shape for modern feel */
+            cursor: pointer; 
+            transition: var(--transition); 
+        }
+        .btn-primary { 
+            background: var(--accent); 
+            color: #FFF; 
+            border: 2px solid var(--accent); 
+        }
+        .btn-primary:hover { 
+            background: transparent; 
+            color: var(--accent); 
+        }
+        .btn-dark { 
+            background: var(--text-dark); 
+            color: #FFF; 
+            border: 2px solid var(--text-dark); 
+        }
+        .btn-dark:hover { 
+            background: transparent; 
+            color: var(--text-dark); 
+        }
+
+        /* 1. Header */
+        header { 
+            position: fixed; 
+            top: 0; 
+            width: 100%; 
+            background: rgba(255, 255, 255, 0.9); 
+            backdrop-filter: blur(12px); 
+            z-index: 100; 
+            border-bottom: 1px solid rgba(0,0,0,0.04); 
+            transition: var(--transition);
+        }
+        .nav-wrap { display: flex; justify-content: space-between; align-items: center; height: 90px; }
+        .logo { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.5px; }
+        .logo span { color: var(--accent); }
+        .nav-links { display: flex; gap: 40px; }
+        .nav-links a { font-size: 0.9rem; font-weight: 600; color: var(--text-gray); }
+        .nav-links a:hover { color: var(--text-dark); }
+        
+        /* 2. Hero Section */
+        .hero { 
+            min-height: 100vh; 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            align-items: center; 
+            padding-top: 90px; 
+        }
+        .hero-text { padding-right: 5%; }
+        .hero-text h1 { margin-bottom: 30px; }
+        .hero-text p { margin-bottom: 40px; max-width: 480px; }
+        .hero-img-wrap { 
+            height: 85vh; 
+            padding: 20px 20px 20px 0; 
+        }
+        .hero-img { 
+            width: 100%; 
+            height: 100%; 
+            border-radius: 24px; 
+            overflow: hidden; 
+            position: relative;
+        }
+        .hero-img img { 
+            height: 100%; 
+            transform: scale(1.05); 
+            transition: transform 1.5s ease; 
+        }
+        .hero-img:hover img { transform: scale(1); }
+
+        /* 3. Strip */
+        .strip { padding: 40px 0; border-bottom: 1px solid rgba(0,0,0,0.08); }
+        .strip-grid { display: flex; justify-content: space-between; }
+        .strip-item { font-size: 1rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--text-dark); display: flex; align-items: center; gap: 10px;}
+        .strip-item::before { content: ''; display: block; width: 8px; height: 8px; background: var(--accent); border-radius: 50%; }
+
+        /* 4. About */
+        .about-section { display: grid; grid-template-columns: 5fr 6fr; gap: 100px; align-items: center; }
+        .about-text h2 { margin-bottom: 30px; }
+        .about-text p { margin-bottom: 25px; }
+        .about-visual { position: relative; border-radius: 24px; overflow: hidden; }
+        
+        /* 5. Services Menu */
+        .services-bg { background-color: var(--text-dark); color: #FFF; border-radius: 40px; padding: 120px 5%; margin: 0 2%; }
+        .services-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 80px; }
+        .service-list { display: flex; flex-direction: column; }
+        .service-row { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 40px 0; 
+            border-bottom: 1px solid rgba(255,255,255,0.1); 
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        .service-row:hover { padding-left: 20px; padding-right: 20px; background: rgba(255,255,255,0.03); }
+        .service-name { font-size: clamp(1.5rem, 3vw, 2.5rem); font-weight: 300; }
+        .service-price { font-size: 1.5rem; font-weight: 600; color: var(--accent); }
+
+        /* 6. Lookbook Grid */
+        .lookbook-header { margin-bottom: 60px; text-align: center; }
+        .grid-layout { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; }
+        .grid-item { border-radius: 16px; overflow: hidden; position: relative; }
+        .grid-item img { transition: var(--transition); height: 100%; }
+        .grid-item:hover img { transform: scale(1.05); }
+        .item-1 { grid-column: span 8; height: 600px; }
+        .item-2 { grid-column: span 4; height: 600px; }
+        .item-3 { grid-column: span 4; height: 500px; }
+        .item-4 { grid-column: span 4; height: 500px; }
+        .item-5 { grid-column: span 4; height: 500px; }
+
+        /* 7. Team */
+        .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+        .team-card img { aspect-ratio: 4/5; border-radius: 16px; margin-bottom: 24px; }
+        .team-card h3 { font-size: 1.5rem; margin-bottom: 4px; }
+        .team-card p { color: var(--text-gray); font-weight: 600; font-size: 0.9rem; }
+
+        /* 8. Pricing Cards */
+        .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .card { 
+            background: var(--surface); 
+            padding: 60px 40px; 
+            border-radius: 24px; 
+            transition: var(--transition); 
+            border: 1px solid transparent;
+        }
+        .card:hover { transform: translateY(-10px); background: #FFF; box-shadow: 0 20px 40px rgba(0,0,0,0.04); }
+        .card.active { border-color: var(--accent); background: #FFF; }
+        .card h3 { font-size: 1.5rem; margin-bottom: 10px; }
+        .card .price { font-size: 3.5rem; font-weight: 800; margin-bottom: 30px; color: var(--text-dark); }
+        .card ul { margin-bottom: 40px; }
+        .card li { margin-bottom: 15px; color: var(--text-gray); display: flex; align-items: center; gap: 10px;}
+        .card li::before { content: '✓'; color: var(--accent); font-weight: 800; }
+
+        /* 9. Reviews */
+        .review-wrap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+        .review-box { font-size: 1.2rem; font-weight: 300; line-height: 1.6; }
+        .review-box p { margin-bottom: 20px; }
+        .review-box h4 { font-size: 0.9rem; font-weight: 800; text-transform: uppercase; color: var(--accent); }
+
+        /* 10. FAQ */
+        .faq-wrap { max-width: 800px; margin: 0 auto; }
+        details { border-bottom: 1px solid rgba(0,0,0,0.1); padding: 30px 0; }
+        summary { font-size: 1.25rem; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; align-items: center; list-style: none; }
+        summary::-webkit-details-marker { display: none; }
+        summary::after { content: '+'; font-size: 1.5rem; color: var(--accent); font-weight: 400; transition: transform 0.3s ease; }
+        details[open] summary::after { transform: rotate(45deg); }
+        details p { margin-top: 20px; color: var(--text-gray); font-size: 1.1rem; }
+
+        /* 11. Final CTA */
+        .cta-section { background: var(--surface); text-align: center; border-radius: 40px; padding: 120px 5%; margin: 0 2% 100px; }
+        .cta-section h2 { margin-bottom: 40px; }
+
+        /* 12. Footer */
+        footer { padding: 80px 0 40px; border-top: 1px solid rgba(0,0,0,0.08); }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 80px; }
+        .footer-col h4 { font-size: 1rem; margin-bottom: 24px; color: var(--text-dark); }
+        .footer-col p, .footer-col a { color: var(--text-gray); font-size: 0.95rem; margin-bottom: 12px; display: block; }
+        .footer-col a:hover { color: var(--accent); }
+        .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 30px; border-top: 1px solid rgba(0,0,0,0.08); color: var(--text-gray); font-size: 0.85rem; }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero { grid-template-columns: 1fr; text-align: center; padding-top: 120px; }
+            .hero-text { padding-right: 0; margin-bottom: 60px; display: flex; flex-direction: column; align-items: center; }
+            .hero-img-wrap { height: 60vh; padding: 0; }
+            .about-section { grid-template-columns: 1fr; }
+            .strip-grid { flex-wrap: wrap; gap: 20px; justify-content: center; }
+            .item-1, .item-2, .item-3, .item-4, .item-5 { grid-column: span 12; height: 400px; }
+            .team-grid, .pricing-grid, .review-wrap, .footer-grid { grid-template-columns: 1fr; }
+            .services-header { flex-direction: column; align-items: flex-start; gap: 20px; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-wrap">
+            <div class="logo">AURA<span>.</span></div>
+            <nav class="nav-links">
+                <a href="#about">Philosophy</a>
+                <a href="#services">Services</a>
+                <a href="#lookbook">Lookbook</a>
+                <a href="#faq">FAQ</a>
+            </nav>
+            <a href="#book" class="btn btn-primary">Book Now</a>
+        </div>
+    </header>
+
+    <section class="container hero">
+        <div class="hero-text">
+            <h1 class="text-huge">Clarity in<br>Every Cut.</h1>
+            <p class="text-p">A masterclass in modern grooming. Sharp lines, clean fades, and a minimalist environment designed to clear your mind.</p>
+            <div style="display: flex; gap: 15px; margin-top: 10px;">
+                <a href="#book" class="btn btn-primary">Book a Chair</a>
+                <a href="#services" class="btn btn-dark">Explore Services</a>
+            </div>
+        </div>
+        <div class="hero-img-wrap">
+            <div class="hero-img">
+                <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=1200&q=90" alt="Crisp modern haircut">
+            </div>
+        </div>
+    </section>
+
+    <div class="strip">
+        <div class="container strip-grid">
+            <div class="strip-item">Surgical Precision</div>
+            <div class="strip-item">Immaculate Hygiene</div>
+            <div class="strip-item">Modern Architecture</div>
+            <div class="strip-item">Seamless Booking</div>
+        </div>
+    </div>
+
+    <section class="section-pad container" id="about">
+        <div class="about-section">
+            <div class="about-visual">
+                <img src="https://images.unsplash.com/photo-1593702275687-f8b402bf1fb5?auto=format&fit=crop&w=1000&q=90" alt="Clean fade detail">
+            </div>
+            <div class="about-text">
+                <h2 class="text-h2">The New Standard.</h2>
+                <p class="text-p">We stripped away the clutter to focus entirely on the craft. AURA is built on the philosophy of essentialism: perfect lighting, premium tools, and master barbers who understand bone structure and modern silhouettes.</p>
+                <p class="text-p">No vintage gimmicks. Just exceptional contemporary grooming in a meticulously clean space.</p>
+                <a href="#team" class="btn btn-dark" style="margin-top: 20px;">Meet the Specialists</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="services-bg" id="services">
+        <div class="container">
+            <div class="services-header">
+                <h2 class="text-h2">Service<br>Menu.</h2>
+                <p style="max-width: 300px; color: #A0A0A0;">Curated treatments focused on precision and execution.</p>
+            </div>
+            <div class="service-list">
+                <div class="service-row">
+                    <div class="service-name">AURA Signature Cut</div>
+                    <div class="service-price">$55</div>
+                </div>
+                <div class="service-row">
+                    <div class="service-name">Precision Skin Fade</div>
+                    <div class="service-price">$65</div>
+                </div>
+                <div class="service-row">
+                    <div class="service-name">Beard Architecture</div>
+                    <div class="service-price">$40</div>
+                </div>
+                <div class="service-row">
+                    <div class="service-name">Full Head & Face Restructure</div>
+                    <div class="service-price">$90</div>
+                </div>
+                <div class="service-row">
+                    <div class="service-name">Hot Towel Razor Finish</div>
+                    <div class="service-price">$45</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-pad container" id="lookbook">
+        <div class="lookbook-header">
+            <h2 class="text-h2">The Output.</h2>
+        </div>
+        <div class="grid-layout">
+            <div class="grid-item item-1">
+                <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1200&q=90" alt="Barber working in bright light">
+            </div>
+            <div class="grid-item item-2">
+                <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=800&q=90" alt="Scissor detail">
+            </div>
+            <div class="grid-item item-3">
+                <img src="https://images.unsplash.com/photo-1605406575497-015ab0d21b9b?auto=format&fit=crop&w=800&q=90" alt="Clean beard trim">
+            </div>
+            <div class="grid-item item-4">
+                <img src="https://images.unsplash.com/photo-1580894732444-8ecded7900cd?auto=format&fit=crop&w=800&q=90" alt="Sharp hairline">
+            </div>
+            <div class="grid-item item-5">
+                <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=800&q=90" alt="Studio interior">
+            </div>
+        </div>
+    </section>
+
+    <section class="section-pad container" id="team">
+        <div class="lookbook-header">
+            <h2 class="text-h2">The Architects.</h2>
+        </div>
+        <div class="team-grid">
+            <div class="team-card">
+                <img src="https://images.unsplash.com/photo-1618077360395-f3068be8e001?auto=format&fit=crop&w=600&q=90" alt="Julian">
+                <h3>Julian V.</h3>
+                <p>Lead Specialist</p>
+            </div>
+            <div class="team-card">
+                <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=600&q=90" alt="Roman">
+                <h3>Roman S.</h3>
+                <p>Fade & Texture Expert</p>
+            </div>
+            <div class="team-card">
+                <img src="https://images.unsplash.com/photo-1582260424578-831eef4bf2eb?auto=format&fit=crop&w=600&q=90" alt="Leon">
+                <h3>Leon M.</h3>
+                <p>Beard Architecture</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-pad container">
+        <div class="lookbook-header">
+            <h2 class="text-h2">Memberships.</h2>
+        </div>
+        <div class="pricing-grid">
+            <div class="card">
+                <h3>Essential</h3>
+                <div class="price">$55</div>
+                <ul>
+                    <li>AURA Signature Cut</li>
+                    <li>Hot Lather Neck Shave</li>
+                    <li>Premium Styling</li>
+                </ul>
+                <a href="#book" class="btn btn-dark" style="width: 100%;">Select</a>
+            </div>
+            <div class="card active">
+                <h3>Elevated</h3>
+                <div class="price">$90</div>
+                <ul>
+                    <li>Precision Fade or Cut</li>
+                    <li>Full Beard Architecture</li>
+                    <li>Scalp Treatment</li>
+                </ul>
+                <a href="#book" class="btn btn-primary" style="width: 100%;">Select</a>
+            </div>
+            <div class="card">
+                <h3>Immersive</h3>
+                <div class="price">$130</div>
+                <ul>
+                    <li>Full Elevated Service</li>
+                    <li>Straight Razor Shave</li>
+                    <li>Charcoal Skin Cleansing</li>
+                </ul>
+                <a href="#book" class="btn btn-dark" style="width: 100%;">Select</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-pad container">
+        <div class="review-wrap">
+            <div class="review-box">
+                <p>"An incredibly precise cut. The space is spotless, bright, and modern. Finally, a barbershop that feels like it belongs in this decade."</p>
+                <h4>— Mark H.</h4>
+            </div>
+            <div class="review-box">
+                <p>"The attention to detail here is on another level. Julian doesn't just cut hair; he shapes it to fit your face perfectly."</p>
+                <h4>— Daniel T.</h4>
+            </div>
+            <div class="review-box">
+                <p>"Efficient, clean, and highly professional. Booking is seamless, and you are immediately in the chair at your exact time."</p>
+                <h4>— Ryan C.</h4>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-pad container" id="faq">
+        <div class="lookbook-header">
+            <h2 class="text-h2">Details.</h2>
+        </div>
+        <div class="faq-wrap">
+            <details>
+                <summary>How strict are appointment times?</summary>
+                <p>Extremely. We run a tight, efficient schedule to respect your time. Please arrive 5 minutes early.</p>
+            </details>
+            <details>
+                <summary>Do you offer color services?</summary>
+                <p>We specialize strictly in structural cutting, fading, and facial hair architecture. We do not offer chemical color processing.</p>
+            </details>
+            <details>
+                <summary>Is there a late cancellation fee?</summary>
+                <p>Yes. Cancellations within 12 hours of the appointment will be charged 50% of the service price.</p>
+            </details>
+            <details>
+                <summary>What is your hygiene protocol?</summary>
+                <p>Hospital-grade sanitation. Every tool is UV-sterilized and disinfected with Barbicide between every single client.</p>
+            </details>
+        </div>
+    </section>
+
+    <section class="cta-section" id="book">
+        <h2 class="text-huge">Upgrade<br>Your Image.</h2>
+        <a href="#" class="btn btn-primary" style="padding: 24px 60px; font-size: 1.1rem;">Secure Your Time</a>
+    </section>
+
+    <footer class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo" style="margin-bottom: 20px;">AURA<span>.</span></div>
+                <p>Modern architecture for men's grooming. Clean lines. Clear minds.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Studio</h4>
+                <p>800 Horizon Blvd<br>Suite 10<br>Metropolis, CA 90210</p>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <a href="mailto:hello@auragrooming.com">hello@auragrooming.com</a>
+                <a href="tel:5550198273">(555) 019-8273</a>
+            </div>
+            <div class="footer-col">
+                <h4>Hours</h4>
+                <p>Mon - Fri: 8am - 8pm</p>
+                <p>Sat: 9am - 4pm</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div>&copy; 2026 AURA Grooming Studio.</div>
+            <div>Built for precision.</div>
+        </div>
+    </footer>
+
+</body>
+</html>
